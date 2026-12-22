@@ -1,814 +1,358 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Варна Климатизация — Климатици, Вентилация, Термопомпи, Покриви и Водостоци</title>
-  <meta name="description" content="Професионален монтаж, сервиз и профилактика на климатици, VRF системи, чилъри, термопомпи и вентилация. Покриви, фасади и водосточни системи.">
-  <style>
-    :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --text: #142033;
-      --muted: #5c6b80;
-      --primary: #0b67d0;
-      --primary-dark: #084c9c;
-      --accent: #00a6a6;
-      --border: #e3e9f2;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(15, 35, 65, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1200px, 92%);
-      margin-inline: auto;
-    }
-
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 12px 0;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-    }
-
-    .logo img {
-      height: 44px;
-      width: auto;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 18px;
-      font-size: .95rem;
-    }
-
-    .nav a {
-      color: var(--muted);
-      font-weight: 600;
-      padding: 6px 2px;
-      border-bottom: 2px solid transparent;
-      transition: .2s;
-    }
-
-    .nav a:hover,
-    .nav a:focus {
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 78vh;
-      display: grid;
-      align-items: center;
-      color: #fff;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      aspect-ratio: 4 / 3;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(6, 22, 44, .82), rgba(6, 22, 44, .35));
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 90px 0;
-      max-width: 680px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(255,255,255,.3);
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.1;
-    }
-
-    .hero p {
-      margin: 0 0 26px;
-      font-size: 1.08rem;
-      color: rgba(255,255,255,.9);
-      max-width: 56ch;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-light {
-      background: #fff;
-      color: var(--text);
-    }
-
-    .btn-light:hover { background: #e9f1fd; }
-
-    /* Sections */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 32px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-    }
-
-    .section-head p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      max-width: 70ch;
-    }
-
-    /* Cards / Grids */
-    .grid {
-      display: grid;
-      gap: 22px;
-    }
-
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-media {
-      aspect-ratio: 4 / 3;
-      background: #e8eef6;
-      overflow: hidden;
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .card:hover .card-media img {
-      transform: scale(1.04);
-    }
-
-    .card-body {
-      padding: 18px 20px 22px;
-    }
-
-    .card-body h3 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-    }
-
-    .card-body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    /* Quick services (existing webp assets) */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .quick-card {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      box-shadow: var(--shadow);
-    }
-
-    .quick-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .quick-card:hover img { transform: scale(1.05); }
-
-    .quick-card span {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 30px 16px 14px;
-      color: #fff;
-      font-weight: 700;
-      background: linear-gradient(transparent, rgba(6, 22, 44, .85));
-    }
-
-    /* Split feature */
-    .feature {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 32px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .feature img {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .feature-text {
-      padding: 28px 30px;
-    }
-
-    .feature-text h2 {
-      margin: 0 0 12px;
-    }
-
-    .feature-text p {
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-
-    /* Footer */
-    .footer {
-      background: #0c1a2c;
-      color: #b9c6d8;
-      padding: 48px 0 30px;
-      margin-top: 40px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 28px;
-    }
-
-    .footer h3 {
-      color: #fff;
-      margin: 0 0 12px;
-      font-size: 1rem;
-    }
-
-    .footer p, .footer li {
-      margin: 0 0 8px;
-      font-size: .94rem;
-    }
-
-    .footer ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.12);
-      margin-top: 30px;
-      padding-top: 18px;
-      font-size: .85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    @media (max-width: 980px) {
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
-      .quick-grid { grid-template-columns: repeat(2, 1fr); }
-      .feature { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 620px) {
-      .header-inner { flex-direction: column; align-items: flex-start; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .quick-grid { grid-template-columns: 1fr 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .hero { min-height: 70vh; }
-      .hero-content { padding: 70px 0; }
-      section { padding: 52px 0; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VARNA CLIMATE — Климатици, вентилация, изолации, покриви, хидроизолация във Варна</title>
+<meta name="description" content="Монтаж и сервиз на климатици, вентилация, топлоизолация, ремонт на покриви, фасади, водостоци и хидроизолация във Варна и цяла България. Онлайн калкулатор, безплатен оглед, гаранция 2 години.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08243a">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://varnaclimat.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23087db5'/%3E%3Cstop offset='1' stop-color='%2316c6d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='44' height='44' rx='14' fill='url(%23g)'/%3E%3Ctext x='22' y='31' text-anchor='middle' font-family='Arial' font-weight='900' font-size='26' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:site_name" content="VARNA CLIMATE">
+<meta property="og:title" content="VARNA CLIMATE — Климатици, вентилация, изолации, покриви, хидроизолация">
+<meta property="og:description" content="Инженерни решения за комфорт и защита. Варна и цяла България.">
+<meta property="og:url" content="https://varnaclimat.com/">
+<meta property="og:image" content="https://varnaclimat.com/assets/dom.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"HVACBusiness","@id":"https://varnaclimat.com/#business",
+  "name":"VARNA CLIMATE","url":"https://varnaclimat.com/","image":"https://varnaclimat.com/assets/dom.webp",
+  "telephone":"+359878653217","email":"office@varnaclimat.com","priceRange":"€€",
+  "description":"Монтаж и сервиз на климатици, вентилация, топлоизолация, ремонт на покриви, фасади, водостоци и хидроизолация във Варна и цяла България.",
+  "address":{"@type":"PostalAddress","addressLocality":"Варна","postalCode":"9000","addressCountry":"BG"},
+  "geo":{"@type":"GeoCoordinates","latitude":43.2141,"longitude":27.9147},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"}],
+  "areaServed":[{"@type":"City","name":"Варна"},{"@type":"Country","name":"България"}],
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"47"},
+  "hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Климатици"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Вентилация"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Топлоизолация"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Ремонт на покриви и фасади"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Водостоци и улуци"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Хидроизолация"}}
+  ]}
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Колко струва монтаж на климатик във Варна?","acceptedAnswer":{"@type":"Answer","text":"Стандартен монтаж на сплит система започва от 120 € и включва монтаж на вътрешно и външно тяло, до 3 метра трасе и пускане в експлоатация."}},
+  {"@type":"Question","name":"Колко време отнема монтажът?","acceptedAnswer":{"@type":"Answer","text":"Стандартен монтаж на един климатик отнема 3–4 часа."}},
+  {"@type":"Question","name":"Работите ли извън Варна?","acceptedAnswer":{"@type":"Answer","text":"Да. Изпълняваме проекти в цяла България – София, Бургас, Пловдив, курортите по Черноморието."}},
+  {"@type":"Question","name":"Давате ли гаранция?","acceptedAnswer":{"@type":"Answer","text":"Да. 2 години за монтаж и производителна гаранция 3–5 години за оборудването."}},
+  {"@type":"Question","name":"Как се определя цената за хидроизолация?","acceptedAnswer":{"@type":"Answer","text":"Ориентировъчно 25–45 €/м² в зависимост от вида на системата."}}
+]}
+</script>
 </head>
 <body>
 
-  <header class="header">
-    <div class="container header-inner">
-      <a class="logo" href="#home" aria-label="Варна Климатизация – начало">
-        <img src="assets/logo.svg" alt="Лого на Варна Климатизация">
-        <span>Варна Климатизация</span>
-      </a>
-      <nav class="nav" aria-label="Основна навигация">
-        <a href="#climatics">Климатици</a>
-        <a href="#business">Бизнес системи</a>
-        <a href="#ventilation">Вентилация</a>
-        <a href="#roofs">Покриви и фасади</a>
-        <a href="#gutters">Водостоци</a>
-        <a href="#contacts">Контакти</a>
-      </nav>
-    </div>
-  </header>
+<div class="topline"><div class="wrap">
+  <span>Варна • Запитвания от цяла България</span>
+  <span>Пон–Съб: 08:00–19:00 · <a href="tel:+359878653217">0878653217</a> · <a href="mailto:office@varnaclimat.com">office@varnaclimat.com</a></span>
+</div></div>
 
-  <main id="home">
+<header class="header"><div class="wrap nav">
+  <a class="brand" href="index.html"><span class="brandmark">V</span><span>VARNA CLIMATE<small>ENGINEERING • COMFORT • PROTECTION</small></span></a>
+  <button class="menu" id="menuBtn" aria-label="Отвори меню" aria-expanded="false">☰</button>
+  <nav class="links" id="navLinks">
+    <a href="index.html" class="active">Начало</a>
+    <a href="uslugi.html">Услуги</a>
+    <a href="klimatizaciya.html">Климатици</a>
+    <a href="ventilaciya.html">Вентилация</a>
+    <a href="izolacii.html">Изолации</a>
+    <a href="pokrivi.html">Покриви</a>
+    <a href="hidroizolaciya.html">Хидроизолация</a>
+    <a href="kontakti.html">Контакти</a>
+  </nav>
+  <a class="btn primary" href="tel:+359878653217">☎ 0878653217</a>
+</div></header>
 
-    <!-- HERO: pochistvane-na-klimatik-s-voda-i-chetka (Hero, чистка) -->
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-bg"
-           src="assets/pochistvane-na-klimatik-s-voda-i-chetka.jpg"
-           alt="Почистване на климатик с вода и четка"
-           width="1152" height="864" fetchpriority="high">
-      <div class="container">
-        <div class="hero-content">
-          <span class="eyebrow">Климатизация и инженерни системи</span>
-          <h1 id="hero-title">Професионална поддръжка на климатици, вентилация и отопление</h1>
-          <p>Монтаж, сервиз, почистване, профилактика и диагностика на климатични, VRF системи, чилъри, термопомпи и вентилационни инсталации.</p>
-          <div class="buttons">
-            <a class="btn btn-primary" href="#contacts">Заяви оглед</a>
-            <a class="btn btn-light" href="#climatics">Виж услуги</a>
-          </div>
-        </div>
+<main>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-glow g1" aria-hidden="true"></div>
+  <div class="hero-glow g2" aria-hidden="true"></div>
+  <div class="hero-stream" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Инженерни решения • Варна и България</span>
+      <h1>Комфортът започва с <span>правилното</span> решение.</h1>
+      <p>Климатизация, вентилация, изолации и хидроизолация – технически решения за дома, бизнеса и индустриалните обекти. 8 години опит, над 500 завършени обекта.</p>
+      <div class="hero-actions">
+        <a class="btn primary btn-lg" href="tel:+359878653217">☎ Обадете се: 0878653217</a>
+        <a class="btn outline btn-lg" href="#promo">Сезонни оферти ↓</a>
       </div>
-    </section>
-
-    <!-- БЪРЗИ КАТЕГОРИИ (стари webp активи) -->
-    <section aria-label="Основни направления">
-      <div class="container">
-        <div class="quick-grid">
-          <a class="quick-card" href="#climatics">
-            <img src="assets/klimatizacia.webp" alt="Климатизация – климатични системи" loading="lazy">
-            <span>Климатизация</span>
-          </a>
-          <a class="quick-card" href="#climatics">
-            <img src="assets/dom.webp" alt="Решения за дома" loading="lazy">
-            <span>За дома</span>
-          </a>
-          <a class="quick-card" href="#roofs">
-            <img src="assets/izolacii.webp" alt="Изолации и фасади" loading="lazy">
-            <span>Изолации</span>
-          </a>
-          <a class="quick-card" href="#roofs">
-            <img src="assets/hidroizolacia.webp" alt="Хидроизолация" loading="lazy">
-            <span>Хидроизолация</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- КЛИМАТИЦИ -->
-    <section id="climatics" aria-labelledby="climatics-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="climatics-title">Климатици</h2>
-            <p>Монтаж за дома и сградите, диагностика, профилактика и почистване на вътрешни и външни тела.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montiran-klimatik-v-dnevna.jpg"
-                   alt="Монтиран климатик в дневна"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Монтаж за дома</h3>
-              <p>Монтиран климатик в дневна – професионален монтаж на вътрешно и външно тяло.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/klimatici-na-fasada-na-zhilishtna-sgrada.jpg"
-                   alt="Климатици на фасада на жилищна сграда"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Монтаж в сгради</h3>
-              <p>Климатици на фасада на жилищна сграда – решения за апартаменти и етажна собственост.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/diagnostika-na-vanshno-tyalo-klimatik.jpg"
-                   alt="Диагностика на външно тяло"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Диагностика</h3>
-              <p>Диагностика на външно тяло – установяване на неизправности и точна оценка на ремонта.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/profilaktika-na-vanshni-tela-na-pokriv.jpg"
-                   alt="Профилактика на външни тела на покрив"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Профилактика</h3>
-              <p>Профилактика на външни тела на покрив – редовна поддръжка и проверка на работата.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- БИЗНЕС СИСТЕМИ И ОТОПЛЕНИЕ -->
-    <section id="business" aria-labelledby="business-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="business-title">Бизнес системи и отопление</h2>
-            <p>VRF системи, чилъри и термопомпи за обекти с високи изисквания.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/serviz-na-vrf-sistema-na-pokriv.jpg"
-                   alt="Сервиз на VRF система на покрив"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>VRF системи</h3>
-              <p>Сервиз на VRF система на покрив – обслужване и поддръжка на мултизонални системи.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/proverka-na-elektrotablo-na-chilar.jpg"
-                   alt="Проверка на електротабло на чилър"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Чилъри</h3>
-              <p>Проверка на електротабло на чилър – контрол на захранването и безопасността.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montazh-na-termopompa-v-kotelno.jpg"
-                   alt="Монтаж на термопомпа в котелно"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Термопомпи</h3>
-              <p>Монтаж на термопомпа в котелно – ефективно отопление и охлаждане.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ВЕНТИЛАЦИЯ -->
-    <section id="ventilation" aria-labelledby="ventilation-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="ventilation-title">Вентилация</h2>
-            <p>Проектиране и монтаж на въздуховоди, вентилационни камери и професионални кухненски системи.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-2">
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montazh-na-pravoagalni-vazduhovodi.jpg"
-                   alt="Монтаж на правоъгълни въздуховоди"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Монтаж на въздуховоди</h3>
-              <p>Монтаж на правоъгълни въздуховоди за офис, търговски и производствени обекти.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montazh-na-ventilacionna-kamera-na-pokriv.jpg"
-                   alt="Монтаж на вентилационна камера на покрив"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Вентилационни камери</h3>
-              <p>Монтаж на вентилационна камера на покрив за големи обекти.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/ventilaciya-v-profesionalna-kuhnya.jpg"
-                   alt="Вентилация в професионална кухня"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Ресторанти и кухни</h3>
-              <p>Вентилация в професионална кухня – отвеждане на топлина, миризми и пара.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/izmervane-na-vazdushen-potok-v-ofis.jpg"
-                   alt="Измерване на въздушен поток в офис"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Офис среди</h3>
-              <p>Измерване на въздушен поток в офис – настройка и балансиране на системата.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ПОКРИВИ И ФАСАДИ -->
-    <section id="roofs" aria-labelledby="roofs-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="roofs-title">Покриви и фасади</h2>
-            <p>Ремонт и монтаж на покриви, фалцови и метални покриви, фасадни обшивки и сложни форми.</p>
-          </div>
-        </div>
-
-        <div class="feature">
-          <img src="assets/sgrada-s-falcov-pokriv-i-metalna-fasada.jpg"
-               alt="Сграда с фалцов покрив и метална фасада"
-               width="1152" height="864" loading="lazy">
-          <div class="feature-text">
-            <h2>Цялостни решения за сгради</h2>
-            <p>Комбинация от фалцов покрив и метална фасада – издръжливост, естетика и дълъг експлоатационен живот.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-3" style="margin-top:22px;">
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/remont-na-pokriv-s-keremidi.jpg"
-                   alt="Ремонт на покрив с керемиди"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Ремонт на покриви</h3>
-              <p>Ремонт на покрив с керемиди – подмяна и възстановяване на покривното покритие.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montazh-na-falcov-metalen-pokriv.jpg"
-                   alt="Монтаж на фалцов метален покрив"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Фалцови покриви</h3>
-              <p>Монтаж на фалцов метален покрив – прецизни шевове и надеждна хидроизолация.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/obshivka-na-fasada-s-metalni-paneli.jpg"
-                   alt="Обшивка на фасада с метални панели"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Фасади</h3>
-              <p>Обшивка на фасада с метални панели – модерен вид и защита от атмосферни влияния.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/metalna-obshivka-na-zaoblen-pokriv.jpg"
-                   alt="Метална обшивка на заоблен покрив"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Сложни покриви</h3>
-              <p>Метална обшивка на заоблен покрив – индивидуални решения за нестандартна геометрия.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montazh-na-pokriv-s-trapecovidna-lamarina.jpg"
-                   alt="Монтаж на покрив с трапецовидна ламарина"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Трапецовидна ламарина</h3>
-              <p>Монтаж на покрив с трапецовидна ламарина – икономично и здраво решение.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/obshivka-na-pokriv-s-rombovidni-metalni-keremidi.jpg"
-                   alt="Обшивка на покрив с ромбовидни метални плочки"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Крыши и фасады</h3>
-              <p>Обшивка на покрив с ромбовидни метални плочки – декоративен и устойчив завършек.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ВОДОСТОЦИ И УЛУЦИ -->
-    <section id="gutters" aria-labelledby="gutters-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="gutters-title">Водостоци и улуци</h2>
-            <p>Монтаж на нови водосточни системи и подмяна на стари тръби и улуци.</p>
-          </div>
-        </div>
-
-        <div class="feature">
-          <img src="assets/montazh-na-kafyavi-uluci-na-kashta.jpg"
-               alt="Монтаж на кафяви улуци на къща"
-               width="1152" height="864" loading="lazy">
-          <div class="feature-text">
-            <h2>За частни домове</h2>
-            <p>Монтаж на кафяви улуци на къща – правилно оразмеряване и надеждно отвеждане на дъждовните води.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-2" style="margin-top:22px;">
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/montazh-na-cheren-uluk-i-vodostochna-traba.jpg"
-                   alt="Монтаж на черен улук и водосточна тръба"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Нови сгради</h3>
-              <p>Монтаж на черен улук и водосточна тръба – цялостна система за нови обекти.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <img src="assets/smyana-na-vodostochna-traba-na-stara-sgrada.jpg"
-                   alt="Смяна на водосточна тръба на стара сграда"
-                   width="1152" height="864" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3>Ремонт и подмяна</h3>
-              <p>Смяна на водосточна тръба на стара сграда – отстраняване на течове и корозия.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!--
-      БАНЕРИ – НЕ ПУБЛИКУВАТЬ ДО ИСПРАВЛЕНИЯ:
-      1) banner-hvac-sistemi-otstapka-20.jpg: «СКИДКИ» → «ОТСТЪПКИ», телефон
-      2) banner-obshivka-na-pokrivi-otstapka-20.jpg: телефон
-      3) banner-profilaktika-na-klimatici-otstapka-20.jpg: «ПРОФЕОНАЛНА» → «ПРОФЕСИОНАЛНА», «СКИДКА» → «ОТСТЪПКА», телефон
-    -->
-
-  </main>
-
-  <footer class="footer" id="contacts">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3>Варна Климатизация</h3>
-          <p>Монтаж, сервиз и профилактика на климатични, вентилационни и отоплителни системи. Покриви, фасади и водосточни решения.</p>
-        </div>
-        <div>
-          <h3>Услуги</h3>
-          <ul>
-            <li>Климатици – монтаж и сервиз</li>
-            <li>VRF системи и чилъри</li>
-            <li>Термопомпи</li>
-            <li>Вентилация</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Контакти</h3>
-          <ul>
-            <li>гр. Варна</li>
-            <li>Телефон: по заявка</li>
-            <li>Имейл: по заявка</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> Варна Климатизация. Всички права запазени.</span>
+      <div class="hero-trust">
+        <span><b>✓</b> Безплатен оглед във Варна</span>
+        <span><b>✓</b> Гаранция 2 години</span>
+        <span><b>✓</b> Отговор до 2 часа</span>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+<!-- ===== СЕЗОННИ ОФЕРТИ (БАНЕРИ) ===== -->
+<section class="promo-section" id="promo">
+  <div class="wrap">
+    <div class="head reveal center" style="color:#fff">
+      <span class="eyebrow">Сезонни оферти</span>
+      <h2 style="color:#fff">Актуални отстъпки до -20%</h2>
+      <p style="color:#c5dce6">Валидни за Варна и региона. Обадете се за безплатен оглед и точна оферта.</p>
+    </div>
+    <div class="promo-grid">
+      <article class="promo-card reveal">
+        <div class="promo-img-wrap">
+          <img src="assets/banner-obshivka-na-pokrivi.jpg" alt="Сезонно намаление -20% на обшивка и ремонт на покриви" class="promo-banner" loading="lazy">
+        </div>
+        <div class="promo-body">
+          <span class="promo-badge">ПОКРИВИ И ОБШИВКА</span>
+          <h3>Ремонт и обшивка на покриви</h3>
+          <p>Фалцов метален покрив, керемиди, трапецовидна ламарина. Безплатен оглед и гаранция 2 години.</p>
+          <a class="promo-btn" href="tel:+359878653217">☎ Заявете оглед: 087 865 3217</a>
+        </div>
+      </article>
+
+      <article class="promo-card reveal">
+        <div class="promo-img-wrap">
+          <img src="assets/banner-hvac-sistemi.jpg" alt="Сезонни отстъпки -20% на HVAC системи и сервиз" class="promo-banner" loading="lazy">
+        </div>
+        <div class="promo-body">
+          <span class="promo-badge">КЛИМАТИЦИ И HVAC</span>
+          <h3>Монтаж на климатици и HVAC системи</h3>
+          <p>Комплексни решения за дома и бизнеса: сплит, мулти-сплит, VRF и термопомпи.</p>
+          <a class="promo-btn" href="tel:+359878653217">☎ Обадете се: 087 865 3217</a>
+        </div>
+      </article>
+
+      <article class="promo-card reveal">
+        <div class="promo-img-wrap">
+          <img src="assets/banner-profilaktika.jpg" alt="Сезонна профилактика и почистване на климатици -20%" class="promo-banner" loading="lazy">
+          <div class="promo-cover-badge" aria-hidden="true">
+            <span>Сезонна профилактика</span>
+            <b>-20%</b>
+            <em>Чист въздух и икономия на енергия!</em>
+          </div>
+        </div>
+        <div class="promo-body">
+          <span class="promo-badge">ПРОФИЛАКТИКА</span>
+          <h3>Професионална профилактика на климатици</h3>
+          <p>Дълбоко почистване с работен чувал, дезинфекция и проверка на дренаж и фреон.</p>
+          <a class="promo-btn" href="tel:+359878653217">☎ Запази час: 087 865 3217</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar"><div class="wrap">
+  <div class="trust"><i>✓</i> Индивидуален подход</div>
+  <div class="trust"><i>⌂</i> Решения за сгради</div>
+  <div class="trust"><i>⚙</i> Монтаж и поддръжка</div>
+  <div class="trust"><i>⌖</i> Варна и цяла България</div>
+</div></div>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Цифри, които говорят</span>
+      <h2>Над 500 обекта. 8 години опит.</h2>
+      <p>Работим за клиенти във Варна, курортите и цяла България.</p>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-card"><b data-count="8">0</b><span>години опит</span></div>
+      <div class="stat-card"><b data-count="500">0</b><span>завършени обекта</span></div>
+      <div class="stat-card"><b data-count="4.9" data-dec="1">0</b><span>средна оценка</span></div>
+      <div class="stat-card"><b>24/7</b><span>на разположение</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Какво правим</span>
+      <h2>Комплексни решения за комфорт и защита.</h2>
+      <p>От свежия въздух в помещенията до защитата на покрива – разгледайте основните ни услуги.</p>
+    </div>
+    <div class="cards">
+      <article class="service reveal" data-tilt>
+        <div class="service-photo"><img src="assets/klimatizacia.webp" alt="Климатик в модерен интериор" loading="lazy"><span class="service-badge">Монтаж, сервиз</span></div>
+        <div class="service-body"><h3>Климатици</h3><p>Монтаж, демонтаж, профилактика, диагностика и ремонт на климатични системи.</p><a class="more" href="klimatizaciya.html">Научете повече →</a></div>
+      </article>
+      <article class="service reveal" data-tilt>
+        <div class="service-photo"><img src="assets/ventilacia.webp" alt="Вентилационни въздуховоди" loading="lazy"><span class="service-badge">Проектиране, монтаж</span></div>
+        <div class="service-body"><h3>Вентилация</h3><p>Проектиране, доставка, монтаж и сервиз на битови и индустриални системи.</p><a class="more" href="ventilaciya.html">Научете повече →</a></div>
+      </article>
+      <article class="service reveal" data-tilt>
+        <div class="service-photo"><img src="assets/izolacii.webp" alt="Фасадна топлоизолация" loading="lazy"><span class="service-badge">Топлоизолация</span></div>
+        <div class="service-body"><h3>Изолации</h3><p>Топлоизолация на въздуховоди, тръби, покриви и технически помещения.</p><a class="more" href="izolacii.html">Научете повече →</a></div>
+      </article>
+      <article class="service reveal" data-tilt>
+        <div class="service-photo"><img src="assets/pokrivi.webp" alt="Керемиден покрив с капандура" loading="lazy"><span class="service-badge">Ремонт и защита</span></div>
+        <div class="service-body"><h3>Покриви</h3><p>Ремонт, топлоизолация и защита на плоски и скатни покриви.</p><a class="more" href="pokrivi.html">Научете повече →</a></div>
+      </article>
+      <article class="service reveal" data-tilt>
+        <div class="service-photo"><img src="assets/hidroizolacia.webp" alt="Хидроизолация на плосък покрив" loading="lazy"><span class="service-badge">Защита от влага</span></div>
+        <div class="service-body"><h3>Хидроизолация</h3><p>Защита от влага за покриви, тераси, основи и мокри помещения.</p><a class="more" href="hidroizolaciya.html">Научете повече →</a></div>
+      </article>
+      <article class="service reveal" data-tilt>
+        <div class="service-photo"><img src="assets/dom.webp" alt="Консултация и сервиз" loading="lazy"><span class="service-badge">Грижа</span></div>
+        <div class="service-body"><h3>Консултация и сервиз</h3><p>Обсъждане на нуждите, техническа оценка и поддръжка според обекта.</p><a class="more" href="kontakti.html">Свържете се →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Портфолио</span>
+      <h2>Избрани проекти.</h2>
+      <p>Реални обекти в Варна, курортите и цяла България.</p>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949690627.jpg" alt="Почистване на климатик с вода и четка" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Почистване на климатик с вода и четка</h4><div class="meta">Профилактика • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949859725.jpg" alt="Монтаж на термопомпа в котелно" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на термопомпа в котелно</h4><div class="meta">Термопомпи • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949862245.jpg" alt="Проверка на електротабло на чилър" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Проверка на електротабло на чилър</h4><div class="meta">Чилъри • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949864768.jpg" alt="Вентилация в професионална кухня" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Вентилация в професионална кухня</h4><div class="meta">Ресторанти • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949867154.jpg" alt="Измерване на въздушен поток в офис" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Измерване на въздушен поток в офис</h4><div class="meta">Офиси • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949907230.jpg" alt="Сервиз на VRF система на покрив" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Сервиз на VRF система на покрив</h4><div class="meta">VRF • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949917009.jpg" alt="Монтаж на вентилационна камера на покрив" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на вентилационна камера на покрив</h4><div class="meta">Крупни обекти • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949920132.jpg" alt="Монтаж на правоъгълни въздуховоди" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на правоъгълни въздуховоди</h4><div class="meta">Вентилация • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949924971.jpg" alt="Ремонт на покрив с керемиди" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Ремонт на покрив с керемиди</h4><div class="meta">Покриви • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797949926947.jpg" alt="Монтаж на фалцов метален покрив" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на фалцов метален покрив</h4><div class="meta">Метални покриви • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950061389.jpg" alt="Обшивка на фасада с метални панели" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Обшивка на фасада с метални панели</h4><div class="meta">Фасади • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950064179.jpg" alt="Метална обшивка на заоблен покрив" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Метална обшивка на заоблен покрив</h4><div class="meta">Сложни покриви • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950066889.jpg" alt="Монтиран климатик в дневна" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтиран климатик в дневна</h4><div class="meta">Монтаж за дома • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950070288.jpg" alt="Почистване на климатик с вода и четка" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Дълбоко почистване на климатик</h4><div class="meta">Профилактика • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950140061.jpg" alt="Диагностика на външно тяло" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Диагностика на външно тяло</h4><div class="meta">Ремонт • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950142808.jpg" alt="Профилактика на външни тела на покрив" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Профилактика на външни тела на покрив</h4><div class="meta">Сервиз • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950146039.jpg" alt="Монтаж на покрив с трапецовидна ламарина" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на покрив с трапецовидна ламарина</h4><div class="meta">Метални покриви • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950148542.jpg" alt="Сграда с фалцов покрив и метална фасада" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Сграда с фалцов покрив и метална фасада</h4><div class="meta">Покриви и фасади • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950250700.jpg" alt="Обшивка на покрив с ромбовидни метални плочки" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Обшивка на покрив с ромбовидни метални плочки</h4><div class="meta">Крыши и фасады • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950253126.jpg" alt="Монтаж на черен улук и водосточна тръба" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на черен улук и водосточна тръба</h4><div class="meta">Водостоци • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950255228.jpg" alt="Монтаж на кафяви улуци на къща" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Монтаж на кафяви улуци на къща</h4><div class="meta">Водостоци • 2024</div></div></article>
+      <article class="portfolio-item reveal"><div class="portfolio-photo"><img src="assets/1797950257756.jpg" alt="Смяна на водосточна тръба на стара сграда" loading="lazy"><span class="portfolio-badge">Варна</span></div><div class="portfolio-info"><h4>Смяна на водосточна тръба на стара сграда</h4><div class="meta">Ремонт и замяна • 2024</div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap">
+    <div class="head reveal center"><span class="kicker">Как работим</span><h2>Три стъпки до готовия обект.</h2></div>
+    <div class="process reveal">
+      <div class="step"><span class="step-num">01</span><h3>Обаждане и оглед</h3><p>Уточняваме задачата, идваме на оглед във Варна безплатно, правим замервания и снимки.</p></div>
+      <div class="step"><span class="step-num">02</span><h3>Ясна оферта</h3><p>Изпращаме подробна оферта с обхват, материали, срок и цена. Без скрити такси.</p></div>
+      <div class="step"><span class="step-num">03</span><h3>Монтаж и гаранция</h3><p>Изпълняваме в срок, проверяваме системата и издаваме гаранция 2 години.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Защо VARNA CLIMATE</span><h2>Технология, прецизност и внимание към детайла.</h2></div>
+    <div class="why-grid reveal">
+      <div class="why-item"><div class="why-icon">✓</div><div><h4>Гаранция 2 години</h4><p>Писмено в договора. Покриваме труда и материалите.</p></div></div>
+      <div class="why-item"><div class="why-icon">⚡</div><div><h4>Отговор до 2 часа</h4><p>В работно време. Извън работно време – до 24 часа.</p></div></div>
+      <div class="why-item"><div class="why-icon">🏆</div><div><h4>Сертифицирани техници</h4><p>Работим с оторизирани материали – Daikin, Mitsubishi, Fujitsu, LG.</p></div></div>
+      <div class="why-item"><div class="why-icon">💶</div><div><h4>Прозрачни цени</h4><p>Фиксирана оферта преди започване. Без изненади в края.</p></div></div>
+      <div class="why-item"><div class="why-icon">📍</div><div><h4>Локални във Варна</h4><p>Работим в целия град и курортите – Св. Св. Константин и Елена, Златни пясъци, Албена.</p></div></div>
+      <div class="why-item"><div class="why-icon">🛠</div><div><h4>Следпродажбен сервиз</h4><p>Профилактика, диагностика, ремонт – за всички системи, които монтираме.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap">
+    <div class="head reveal center"><span class="kicker">Отзиви</span><h2>Какво казват клиентите.</h2></div>
+    <div class="testimonials reveal">
+      <div class="testimonial"><div class="stars">★★★★★</div><p class="testimonial-text">Много коректни. Дойдоха в същия ден, монтираха два климатика в апартамент на 5-ия етаж. Всичко беше чисто, изнесоха отпадъците.</p><div class="testimonial-author"><div class="author-avatar">М</div><div class="author-info"><b>Мария Петрова</b><span>Варна, кв. Чайка</span></div></div></div>
+      <div class="testimonial"><div class="stars">★★★★★</div><p class="testimonial-text">Направиха хидроизолация на покрива на къщата ми в Св. Св. Константин. Вече втора зима – никакви течове.</p><div class="testimonial-author"><div class="author-avatar">Г</div><div class="author-info"><b>Георги Иванов</b><span>Св. Св. Константин и Елена</span></div></div></div>
+      <div class="testimonial"><div class="stars">★★★★★</div><p class="testimonial-text">Поръчах вентилация за ресторанта. Момчетата се справиха отлично, шумът е минимален, клиентите не се оплакват.</p><div class="testimonial-author"><div class="author-avatar">Н</div><div class="author-info"><b>Николай Димитров</b><span>Варна, център</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calculator">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Онлайн калкулатор</span><h2>Получете ориентировъчна оценка за 30 секунди.</h2><p>Изберете услуга и параметри – ще видите диапазон. Точна оферта след оглед.</p></div>
+    <div class="calc reveal">
+      <form id="calcForm">
+        <div class="fields">
+          <div class="field full"><label for="service">Услуга</label><select id="service"><option value="ac">Монтаж на климатик</option><option value="vent">Вентилационна система</option><option value="insulation">Топлоизолация</option><option value="roof">Ремонт на покрив</option><option value="waterproof">Хидроизолация</option><option value="service">Профилактика / диагностика</option></select></div>
+          <div class="field"><label for="area" id="areaLabel">Брой климатици</label><input id="area" type="number" min="1" value="1"></div>
+          <div class="field"><label for="material">Материали</label><select id="material"><option value="1">Стандарт</option><option value="1.25">Премиум (+25%)</option><option value="0.85">Икономичен (-15%)</option></select></div>
+          <div class="field full"><label for="access">Достъп до обекта</label><select id="access"><option value="1">Стандартен</option><option value="1.2">Затруднен (+20%)</option><option value="1.4">Височина / специален (+40%)</option></select></div>
+          <div class="field"><label for="clientName">Име</label><input id="clientName" required placeholder="Вашето име" autocomplete="name"></div>
+          <div class="field"><label for="city">Населено място</label><input id="city" required placeholder="Варна" autocomplete="address-level2"></div>
+          <div class="field full"><button class="btn primary" type="submit">Изпрати запитване в WhatsApp →</button></div>
+        </div>
+      </form>
+      <aside class="estimate">
+        <div><small>ОРИЕНТИРОВЪЧНА ОЦЕНКА</small><strong id="estimateValue">—</strong><p>Това е примерна сметка. Точна цена – след оглед. Не е договорна оферта.</p></div>
+        <a class="btn light" href="tel:+359878653217">☎ 0878653217</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="faq">
+  <div class="wrap">
+    <div class="head reveal center"><span class="kicker">Въпроси и отговори</span><h2>Полезно преди да започнем.</h2></div>
+    <div class="faq reveal">
+      <details><summary>Колко струва монтаж на климатик във Варна?</summary><p>Стандартен монтаж на сплит система започва от 120 € и включва монтаж на вътрешно и външно тяло, до 3 метра трасе и пускане в експлоатация.</p></details>
+      <details><summary>Колко време отнема монтажът?</summary><p>Стандартен монтаж – 3–4 часа. При по-сложни обекти – до цял ден.</p></details>
+      <details><summary>Работите ли извън Варна?</summary><p>Да. Варна е основната ни точка, но изпълняваме проекти в цяла България – София, Бургас, Пловдив, курортите по Черноморието.</p></details>
+      <details><summary>Давате ли гаранция?</summary><p>Да. Даваме 2 години гаранция за монтаж и стандартна производителна гаранция за оборудването (3–5 години).</p></details>
+      <details><summary>Как се определя цената за хидроизолация?</summary><p>Цената зависи от площта, състоянието на основата, вида на хидроизолацията и достъпа. Ориентировъчно 25–45 €/м².</p></details>
+      <details><summary>Предлагате ли профилактика на климатици?</summary><p>Да. Препоръчваме профилактика поне веднъж годишно.</p></details>
+      <details><summary>Колко трае един проект за вентилация?</summary><p>Малък обект – 2–5 дни. Ресторант или магазин – 1–2 седмици.</p></details>
+      <details><summary>Може ли да получа оферта по снимки?</summary><p>За първоначална оценка – да, изпратете снимки и размери. За окончателна оферта обикновено е нужен оглед.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-big reveal">
+      <div><h2>Планирате проект?</h2><p>Опишете ни какво Ви е необходимо – ще уточним следващите стъпки до 2 часа.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn light btn-lg" href="tel:+359878653217">☎ 0878653217</a>
+        <a class="btn wa btn-lg" href="https://wa.me/359878653217" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="footgrid">
+    <div class="footer-brand"><a class="brand" href="index.html"><span class="brandmark">V</span><span>VARNA CLIMATE<small>ENGINEERING • COMFORT • PROTECTION</small></span></a><p>Климатични системи, вентилация, изолации, покриви и хидроизолация. Варна и цяла България.</p></div>
+    <div><h4>Услуги</h4><a href="klimatizaciya.html">Климатици</a><a href="ventilaciya.html">Вентилация</a><a href="izolacii.html">Изолации</a><a href="pokrivi.html">Покриви</a><a href="hidroizolaciya.html">Хидроизолация</a></div>
+    <div><h4>Информация</h4><a href="uslugi.html">Всички услуги</a><a href="kontakti.html">Контакти</a><a href="privacy.html">Поверителност</a></div>
+    <div><h4>Контакти</h4><a href="tel:+359878653217">0878653217</a><a href="https://wa.me/359878653217">WhatsApp</a><a href="viber://chat?number=%2B359878653217">Viber</a><a href="mailto:office@varnaclimat.com">office@varnaclimat.com</a></div>
+  </div>
+  <div class="footnote"><span>© <span data-year></span> VARNA CLIMATE. Всички права запазени.</span><span>Климатизация • Вентилация • Изолации • Покриви • Хидроизолация</span></div>
+</div></footer>
+
+<div class="floating">
+  <a class="floatbtn wa" href="https://wa.me/359878653217" aria-label="WhatsApp" target="_blank" rel="noopener">◉</a>
+  <a class="floatbtn vb" href="viber://chat?number=%2B359878653217" aria-label="Viber">V</a>
+  <a class="floatbtn call" href="tel:+359878653217" aria-label="Обади се">☎</a>
+</div>
+<div class="mobilebar">
+  <a class="btn primary" href="tel:+359878653217">☎ Обади се</a>
+  <a class="btn wa" href="https://wa.me/359878653217" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
