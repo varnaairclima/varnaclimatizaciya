@@ -37,7 +37,36 @@
   </nav>
   <a class="btn primary" href="tel:+359878653217">☎ 0878653217</a>
 </div></header>
+<!-- БЛОК ЛОКАЦИЯ -->
+<section class="location-section" id="location">
+  <div class="location-container">
 
+    <div class="location-info">
+      <h2>Наш шоурум и офис</h2>
+      <p>Приезжайте посмотреть климатическое оборудование вживую и получить консультацию инженера.</p>
+
+      <ul class="location-details">
+        <li><strong>Адрес:</strong> Укажите точный адрес</li>
+        <li><strong>Телефон:</strong> <a href="tel:+359000000000">+359 (0) 00 000 00</a></li>
+        <li><strong>Часы работы:</strong> Пн–Пт 09:00–18:00</li>
+      </ul>
+
+      <a href="https://maps.app.goo.gl/A7RzUxzNcxY5qnq89" target="_blank" rel="noopener" class="location-btn">
+        Открыть в Google Картах
+      </a>
+    </div>
+
+    <div class="location-media">
+      <img src="assets/showroom.jpg" alt="Шоурум Varna Climat" loading="lazy">
+    </div>
+
+    <div class="location-map">
+      <!-- Вставьте сюда iframe из Google Maps -->
+      ВАШ_IFRAME_КОД
+    </div>
+
+  </div>
+</section>
 <main>
 
 <section class="pagehero">
@@ -88,7 +117,39 @@
   <div class="footnote"><span>© <span data-year></span> VARNA CLIMATE. Всички права запазени.</span><span>Климатизация • Вентилация • Изолации • Покриви • Хидроизолация</span></div>
 </div></footer>
 
-<div class="floating">
+<!-- ЛОКАЦИЯ -->
+<section class="location-section" id="location">
+  <div class="location-container">
+    <div class="location-info">
+      <h2>Наш шоурум и офис</h2>
+      <p>Приезжайте посмотреть оборудование вживую.</p>
+      <ul class="location-details">
+        <li><strong>Адрес:</strong> Укажите адрес</li>
+        <li><strong>Телефон:</strong> <a href="tel:+359000000000">+359 00 000 00</a></li>
+        <li><strong>Часы работы:</strong> Пн–Пт 09:00–18:00</li>
+      </ul>
+      <a href="https://maps.app.goo.gl/A7RzUxzNcxY5qnq89" target="_blank" class="location-btn">Открыть в Google Картах</a>
+    </div>
+    <div class="location-media">
+      <img src="assets/showroom.jpg" alt="Шоурум">
+    </div>
+    <div class="location-map">
+      <!-- сюда вставь iframe из Google Maps -->
+      <iframe src="ССЫЛКА_ИЗ_EMBED" width="100%" height="320" style="border:0" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+.location-section { padding: 60px 20px 100px; background: #f7f9fc; }
+.location-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.location-info { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.location-details { list-style: none; padding: 0; margin: 20px 0 28px; line-height: 1.8; }
+.location-btn { display: inline-block; padding: 12px 24px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+.location-media img, .location-map iframe { width: 100%; min-height: 320px; border: 0; border-radius: 12px; object-fit: cover; display: block; }
+@media (max-width: 768px) { .location-container { grid-template-columns: 1fr; } }
+                    </style>
+  <div class="floating">
   <a class="floatbtn wa" href="https://wa.me/359878653217" aria-label="WhatsApp" target="_blank" rel="noopener">◉</a>
   <a class="floatbtn vb" href="viber://chat?number=%2B359878653217" aria-label="Viber">V</a>
   <a class="floatbtn call" href="tel:+359878653217" aria-label="Обади се">☎</a>
